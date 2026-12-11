@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Gloria Dennis</title>
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Portfolio website for Gloria Dennis, a full-stack .NET developer. Visitors see services and selected work, and prepare a quote request. Navy, blue and gold one-page site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: split hero, then services list, work, process, quote form */
+:root{--bg:#f6f8fc;--surface:#ffffff;--fg:#0b1730;--muted:#4a5878;--line:#d9e0ee;--accent:#1763d6;--on-accent:#ffffff;--gold:#e2a92b;--navy:#07142e;--on-navy:#f4f7ff;--navy-muted:#b4c2e0;--sky:#5aa6ff;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1122;--surface:#111b33;--fg:#eef2fc;--muted:#a9b6d3;--line:#25324f;--accent:#6aaeff;--on-accent:#07142e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1122;--surface:#111b33;--fg:#eef2fc;--muted:#a9b6d3;--line:#25324f;--accent:#6aaeff;--on-accent:#07142e;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,4vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1068px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:var(--on-navy)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;flex-wrap:wrap}
+.brand{font:800 1.15rem var(--display)}
+.brand span{color:var(--sky)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{color:var(--navy-muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--on-navy)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;padding-block:48px 80px}
+.hero>*{min-width:0}
+h1{font-size:clamp(2.6rem,6.4vw,4.5rem);font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--sky);display:inline-block;position:relative}
+h1 svg{position:absolute;left:0;bottom:-.16em;width:100%;height:.22em;overflow:visible}
+.lead{color:var(--navy-muted);font-size:1.15rem;max-width:34em;margin-top:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;font:600 1rem var(--body);padding:13px 22px;border-radius:6px;border:2px solid transparent;text-decoration:none;cursor:pointer}
+.gold{background:var(--gold);color:var(--navy)}
+.ghost{border-color:#4a6196;color:var(--on-navy)}
+.photo{justify-self:center;width:100%;max-width:380px}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 12px 12px;border:6px solid #1b4fa8}
+section{padding-block:72px 0}
+.intro{color:var(--muted);margin-top:12px;max-width:36em}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:32px}
+.services div{border-top:2px solid var(--line);padding-block:22px 28px}
+.services p{color:var(--muted);margin-top:8px}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel{background:var(--navy);color:var(--on-navy);min-height:190px;padding:24px;display:flex;align-items:center;justify-content:center}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;max-width:260px}
+.flow li{border:1px solid #33497c;border-radius:6px;padding:5px 12px;font-size:.9rem;font-weight:500}
+.flow li:last-child{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.care{font:800 clamp(2rem,4vw,2.6rem)/1.05 var(--display);text-align:center}
+.care small{display:block;font:500 .95rem var(--body);color:var(--navy-muted);margin-top:10px}
+.copy{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.copy p{color:var(--muted)}
+.copy a{margin-top:auto;font-weight:600}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--accent);padding-top:16px;color:var(--muted)}
+.steps li::before{content:counter(s);font:800 2rem var(--display);color:var(--accent);display:block}
+.steps h3{color:var(--fg);margin:4px 0 8px}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.about>*{min-width:0}
+.about p+p{margin-top:16px}
+.stack{color:var(--muted);border-left:3px solid var(--gold);padding-left:16px}
+.quote{margin-top:80px;background:var(--surface);border-block:1px solid var(--line);padding-block:64px}
+.quote .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.quote .wrap>*{min-width:0}
+form{display:grid;gap:16px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:400 1rem var(--body);width:100%;padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.primary{background:var(--accent);color:var(--on-accent);justify-self:start}
+#result{margin-top:16px;border-left:3px solid var(--gold);padding-left:14px}
+footer{padding-block:32px;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){
+.hero,.services,.work,.about,.quote .wrap{grid-template-columns:minmax(0,1fr)}
+.hero{padding-block:24px 56px;gap:40px}
+.photo{max-width:300px}
+.steps{grid-template-columns:minmax(0,1fr)}
+nav ul{gap:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <div class="brand">Gloria <span>Dennis</span></div>
+    <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#quote">Get a quote</a></li></ul>
+  </nav>
+  <div class="wrap hero">
+    <div>
+      <h1>I turn ideas into <em>working software.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C80 3 200 2 297 7" fill="none" stroke="#e2a92b" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <p class="lead">Websites, web applications, APIs and custom software for businesses. Tell me what you need and I'll send you a quote.</p>
+      <div class="actions"><a class="btn gold" href="#quote">Request a quote</a><a class="btn ghost" href="#work">See my work</a><a class="btn ghost" href="https://github.com/ojima1" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="photo"><img src="gloria.jpg" alt="Gloria Dennis smiling, in a denim jacket and white blouse" width="800" height="800"></div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="services">
+    <h2>What I build</h2>
+    <div class="services">
+      <div><h3>Business websites</h3><p>A clear, fast site that shows what you do and makes it easy for customers to reach you.</p></div>
+      <div><h3>Web applications</h3><p>Portals, dashboards and management systems your team or customers sign in to.</p></div>
+      <div><h3>APIs and integrations</h3><p>Back-end services that connect your apps, including mobile apps and payment gateways.</p></div>
+      <div><h3>Custom software</h3><p>Turn a manual process, such as paper forms or spreadsheets, into a system built around how you work.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <h2>Selected work</h2>
+    <div class="work">
+      <article>
+        <div class="panel"><ol class="flow" aria-label="How OPX escrow works"><li>Buyer funds wallet</li><li>Amount is reserved</li><li>Delivery is confirmed</li><li>Seller is paid</li></ol></div>
+        <div class="copy"><h3>OPX escrow payments</h3><p>A platform that protects buyers and sellers by releasing payment only after delivery is confirmed. I worked on the front end and back end, including the escrow contract flow and APIs for the mobile app.</p><a href="https://opxng.com/" target="_blank" rel="noopener">Visit opxng.com</a></div>
+      </article>
+      <article>
+        <div class="panel"><div class="care">Care Czars<small>Home care agency, Illinois, USA</small></div></div>
+        <div class="copy"><h3>Care Czars website</h3><p>A responsive website presenting care services, consulting and service areas, with forms for care enquiries and job applications.</p><a href="https://careczars.com/" target="_blank" rel="noopener">Visit careczars.com</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How we'll work</h2>
+    <ol class="steps">
+      <li><h3>Tell me</h3>Describe your idea or the problem you want solved.</li>
+      <li><h3>Get a quote</h3>You receive the scope, price, payment stages and timeline in writing.</li>
+      <li><h3>Review as I build</h3>You see progress and give feedback before the work is finished.</li>
+      <li><h3>Launch</h3>I test, deploy and hand over, with support as agreed in your quote.</li>
+    </ol>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2>About me</h2>
+    <div>
+      <p>I'm a full-stack .NET developer in Abuja, Nigeria, with over 3 years of production experience, including government fintech systems such as payment gateways and revenue collection portals.</p>
+      <p>I use AI-assisted development to deliver faster, and I test the work before handover.</p>
+      <p class="stack">C#, ASP.NET Core MVC, Entity Framework Core, SQL Server, React, JavaScript, HTML, CSS</p>
+    </div>
+  </section>
+
+  <div class="quote" id="quote">
+    <div class="wrap">
+      <div><h2>Request a quote</h2><p class="intro">Fill in the form and send it to me on WhatsApp, or message +234 816 828 8708 directly.</p></div>
+      <div>
+        <form id="form">
+          <label for="name">Your name<input id="name" required autocomplete="name"></label>
+          <label for="type">What do you need?<select id="type"><option>A business website</option><option>A web application</option><option>An API or integration</option><option>Custom software</option><option>I'm not sure yet</option></select></label>
+          <label for="details">Tell me about it<textarea id="details" rows="5" required></textarea></label>
+          <label for="reach">Your phone number or email<input id="reach" required></label>
+          <button class="btn primary" type="submit">Send on WhatsApp</button>
+        </form>
+        <p id="result" role="status" hidden>Opening WhatsApp. Press send there to deliver your request. <a id="again" target="_blank" rel="noopener">WhatsApp didn't open?</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">Gloria Dennis, Abuja, Nigeria. <a href="https://www.linkedin.com/in/dennisgloria/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/ojima1" target="_blank" rel="noopener">GitHub</a></footer>
+
+<script>
+const CONTACT = {
+  whatsapp: "2348168288708" // digits only, with country code
+};
+const $ = id => document.getElementById(id);
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = `Hello Gloria, my name is ${$("name").value.trim()}.\nI need: ${$("type").value}\n\n${$("details").value.trim()}\n\nReach me on: ${$("reach").value.trim()}`;
+  const url = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+  $("again").href = url;
+  $("result").hidden = false;
+  window.open(url, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
